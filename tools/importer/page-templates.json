@@ -1,0 +1,37 @@
+{
+  "templates": [
+    {
+      "name": "jared-product-detail",
+      "urls": [
+        "https://www.jared.com/casio-gshock-analogdigital-mens-watch-ga2100ws7a/p/V-302766201"
+      ],
+      "description": "Jared product detail page (PDP) with product image gallery, product information, accordion details, and related products",
+      "blocks": [
+        {
+          "name": "columns-product",
+          "instances": [
+            ".product-gallery",
+            ".product-detail__summary",
+            "[class*=\"product-detail\"]"
+          ]
+        },
+        {
+          "name": "accordion-product",
+          "instances": [
+            "[class*=\"accordion\"]",
+            "details.accordion-item",
+            "[class*=\"product-tabs\"]"
+          ]
+        },
+        {
+          "name": "cards-related",
+          "instances": [
+            "[class*=\"recommendation\"]",
+            "[class*=\"more-jewelry\"]",
+            ".swiper-slide"
+          ]
+        }
+      ]
+    }
+  ]
+}
