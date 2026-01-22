@@ -1,0 +1,38 @@
+{
+  "variantName": "accordion-product",
+  "baseBlock": "accordion",
+  "version": "1.0.0",
+  "created": "2026-01-22T21:30:52.292Z",
+  "sourceContext": {
+    "originUrl": "https://www.jared.com/casio-gshock-analogdigital-mens-watch-ga2100ws7a/p/V-302766201",
+    "originPage": "Product Detail Page",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "standard",
+    "purpose": "product-info",
+    "imagePattern": "none"
+  },
+  "contentPattern": {
+    "structure": "title + expandable content panels",
+    "buttonCount": 0,
+    "imageCount": 0
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "product detail pages",
+      "FAQ sections",
+      "specification displays"
+    ],
+    "notSuitableFor": [
+      "image galleries",
+      "navigation menus"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/content/casio-gshock-analogdigital-mens-watch-ga2100ws7a/p/v-302766201"],
+    "reuseCount": 1,
+    "lastUsed": "2026-01-22T21:30:52.292Z"
+  }
+}

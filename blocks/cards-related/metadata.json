@@ -1,0 +1,38 @@
+{
+  "variantName": "cards-related",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-01-22T21:30:52.336Z",
+  "sourceContext": {
+    "originUrl": "https://www.jared.com/casio-gshock-analogdigital-mens-watch-ga2100ws7a/p/V-302766201",
+    "originPage": "Product Detail Page",
+    "blockPosition": "bottom"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "standard",
+    "purpose": "related-products",
+    "imagePattern": "grid"
+  },
+  "contentPattern": {
+    "structure": "image + title + price grid",
+    "buttonCount": 0,
+    "imageCount": "multiple"
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "related products sections",
+      "product recommendations",
+      "product grids"
+    ],
+    "notSuitableFor": [
+      "text-only content",
+      "single product displays"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/content/casio-gshock-analogdigital-mens-watch-ga2100ws7a/p/v-302766201"],
+    "reuseCount": 1,
+    "lastUsed": "2026-01-22T21:30:52.336Z"
+  }
+}
