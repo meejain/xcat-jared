@@ -270,40 +270,44 @@
 }
 
 /* Related Categories Section */
-.section:has(.cards-related) + .section,
-main > div:last-of-type {
-  padding: var(--spacing-xl) var(--spacing-l);
-  margin: var(--spacing-xxl) 0 0;
+.section .default-content-wrapper:has(#related-categories) {
+  padding: var(--spacing-xxl) var(--spacing-l);
 }
 
-.section:has(.cards-related) + .section h2,
-main > div:last-of-type h2 {
-  font-size: var(--heading-font-size-m);
-  font-weight: 600;
-  margin-bottom: var(--spacing-m);
-  color: var(--text-color);
+.section .default-content-wrapper #related-categories {
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: var(--spacing-xl);
+  color: #2d2926;
+  font-family: "Outfit", "sans-serif";
+  line-height: 1.2;
 }
 
-.section:has(.cards-related) + .section p,
-main > div:last-of-type p {
+.section .default-content-wrapper:has(#related-categories) p {
   display: flex;
   flex-wrap: wrap;
+  gap: 16px;
   align-items: center;
-  font-size: var(--body-font-size-s);
   margin: 0;
+  font-size: 0; /* Hide pipe separator */
 }
 
-.section:has(.cards-related) + .section p a,
-main > div:last-of-type p a {
-  color: var(--link-color);
-  text-decoration: underline;
-  padding: var(--spacing-xs) var(--spacing-s);
-  transition: color 0.2s ease;
+.section .default-content-wrapper:has(#related-categories) p a {
+  display: inline-block;
+  color: #2d2926;
+  text-decoration: none;
+  padding: 16px 32px;
+  font-size: 16px;
+  font-family: "Outfit", "sans-serif";
+  font-weight: 400;
+  border: 2px solid #2d2926;
+  border-radius: 0;
+  transition: all 0.2s ease;
+  background-color: #fff;
+  line-height: 1.5;
 }
 
-.section:has(.cards-related) + .section p a:hover,
-main > div:last-of-type p a:hover {
-  color: var(--link-hover-color);
-  background-color: var(--background-color);
-  border-radius: 4px;
+.section .default-content-wrapper:has(#related-categories) p a:hover {
+  background-color: #2d2926;
+  color: #fff;
 }

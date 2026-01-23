@@ -4,7 +4,7 @@ footer {
   background-color: #f8f8f8;
   color: var(--text-color);
   font-size: var(--body-font-size-xs);
-  border-top: 2px solid #101820;
+  border-top: 1px solid var(--border-color);
 }
 
 footer .footer > div {
@@ -186,29 +186,11 @@ footer .footer .section:last-child .default-content-wrapper a {
 /* Large Desktop */
 @media (min-width: 1200px) {
   footer .footer .default-content-wrapper {
-    grid-template-columns: 1fr 1fr 1fr 1.2fr 1fr;
-    gap: 32px;
-  }
-
-  /* Ensure columns are in correct order */
-  footer .footer .footer-column:nth-child(1) {
-    order: 1; /* CUSTOMER SERVICES */
-  }
-
-  footer .footer .footer-column:nth-child(2) {
-    order: 2; /* JARED STORE SERVICES */
-  }
-
-  footer .footer .footer-column:nth-child(3) {
-    order: 3; /* ABOUT US */
-  }
-
-  footer .footer .footer-column:nth-child(4) {
-    order: 4; /* PROMOTIONS */
+    grid-template-columns: 1.1fr 1.2fr 0.9fr 1.3fr 0.9fr;
+    gap: 40px;
   }
 
   footer .footer .footer-social {
-    order: 5; /* FOLLOW US - last */
     grid-column: span 1;
     justify-self: end;
   }
