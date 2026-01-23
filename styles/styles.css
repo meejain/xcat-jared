@@ -11,45 +11,55 @@
  */
 
 :root {
-  /* colors */
-  --background-color: white;
+  /* Jared brand colors */
+  --background-color: #fff;
   --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --dark-color: #283037;
+  --text-color: #283037;
+  --text-color-secondary: #323232;
+  --link-color: #323232;
+  --link-hover-color: #000;
+  --border-color: #e5e5e5;
+  --accent-color: #000;
+  --error-color: #c00;
+  --success-color: #228b22;
 
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  /* Jared fonts - Outfit */
+  --body-font-family: 'Outfit', sans-serif;
+  --heading-font-family: 'Outfit', sans-serif;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
 
   /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 28px;
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
 
   /* nav height */
   --nav-height: 64px;
+
+  /* spacing */
+  --spacing-xs: 4px;
+  --spacing-s: 8px;
+  --spacing-m: 16px;
+  --spacing-l: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
 }
+
+/* Outfit font import */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 /* fallback fonts */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
+  font-family: outfit-fallback;
+  size-adjust: 100%;
   src: local('Arial');
 }
 
@@ -107,9 +117,10 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
   scroll-margin: 40px;
+  color: var(--text-color);
 }
 
 h1 { font-size: var(--heading-font-size-xxl); }
@@ -156,7 +167,7 @@ button {
 /* links */
 a:any-link {
   color: var(--link-color);
-  text-decoration: none;
+  text-decoration: underline;
   overflow-wrap: break-word;
 }
 
@@ -165,49 +176,95 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Breadcrumbs */
+.breadcrumb {
+  font-size: var(--body-font-size-xs);
+  color: var(--text-color-secondary);
+  margin: var(--spacing-m) 0;
+}
+
+.breadcrumb a {
+  color: var(--text-color-secondary);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
 /* buttons */
 a.button:any-link,
-button {
+button.primary {
   box-sizing: border-box;
   display: inline-block;
   max-width: 100%;
   margin: 12px 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
+  border: 1px solid var(--accent-color);
+  border-radius: 0;
+  padding: 12px 24px;
   font-family: var(--body-font-family);
   font-style: normal;
   font-weight: 500;
+  font-size: var(--body-font-size-s);
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
-  background-color: var(--link-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: var(--accent-color);
   color: var(--background-color);
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 a.button:hover,
 a.button:focus,
-button:hover,
-button:focus {
-  background-color: var(--link-hover-color);
+button.primary:hover,
+button.primary:focus {
+  background-color: var(--text-color);
+  border-color: var(--text-color);
   cursor: pointer;
 }
 
 button:disabled,
 button:disabled:hover {
   background-color: var(--light-color);
-  cursor: unset;
+  border-color: var(--light-color);
+  color: var(--text-color-secondary);
+  cursor: not-allowed;
 }
 
 a.button.secondary,
 button.secondary {
-  background-color: unset;
-  border: 2px solid currentcolor;
+  background-color: transparent;
+  border: 1px solid var(--accent-color);
   color: var(--text-color);
+}
+
+a.button.secondary:hover,
+button.secondary:hover {
+  background-color: var(--accent-color);
+  color: var(--background-color);
+}
+
+/* Text link button style */
+button.text-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--text-color);
+  text-decoration: underline;
+  font-size: var(--body-font-size-m);
+  cursor: pointer;
+}
+
+button.text-link:hover {
+  color: var(--link-hover-color);
+  background: none;
 }
 
 main img {
@@ -254,4 +311,10 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+/* Hide metadata block - it's for page metadata, not display */
+.metadata-wrapper,
+.metadata {
+  display: none;
 }

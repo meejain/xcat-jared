@@ -1,27 +1,216 @@
-.cards-related > ul {
+/* Cards Related - Jared Carousel Style */
+.cards-related {
+  margin: var(--spacing-xl) 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+}
+
+/* Carousel container */
+.cards-related-carousel {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Navigation buttons */
+.cards-related-nav {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--background-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.cards-related-nav:hover {
+  border-color: var(--text-color);
+  background: var(--light-color);
+}
+
+.cards-related-nav .nav-arrow {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text-color);
+}
+
+.cards-related-prev {
+  order: -1;
+}
+
+.cards-related-next {
+  order: 1;
+}
+
+/* Section heading */
+.cards-related-wrapper h2 {
+  font-size: var(--heading-font-size-m);
+  font-weight: 500;
+  margin-bottom: var(--spacing-l);
+  color: var(--text-color);
+}
+
+/* Carousel list */
+.cards-related-carousel > ul {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  grid-gap: 24px;
+  padding: 0 0 var(--spacing-m);
+  display: flex;
+  gap: var(--spacing-m);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
 }
 
-.cards-related > ul > li {
-  border: 1px solid #dadada;
+/* Hide scrollbar but keep functionality */
+.cards-related-carousel > ul::-webkit-scrollbar {
+  height: 4px;
+}
+
+.cards-related-carousel > ul::-webkit-scrollbar-track {
+  background: var(--light-color);
+  border-radius: 2px;
+}
+
+.cards-related-carousel > ul::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 2px;
+}
+
+.cards-related-carousel > ul::-webkit-scrollbar-thumb:hover {
+  background: var(--text-color-secondary);
+}
+
+/* Product card */
+.cards-related-carousel > ul > li {
+  flex: 0 0 180px;
+  scroll-snap-align: start;
   background-color: var(--background-color);
+  border: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
 }
 
-.cards-related .cards-related-card-body {
-  margin: 16px;
+.cards-related-carousel > ul > li:hover {
+  transform: translateY(-2px);
 }
 
+/* Product image container */
 .cards-related .cards-related-card-image {
   line-height: 0;
+  margin-bottom: var(--spacing-s);
+  background-color: var(--light-color);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.cards-related > ul > li img {
+.cards-related-carousel > ul > li img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: 100%;
+  object-fit: contain;
+  padding: var(--spacing-s);
+  transition: transform 0.3s ease;
+}
+
+.cards-related-carousel > ul > li:hover img {
+  transform: scale(1.05);
+}
+
+/* Product info */
+.cards-related .cards-related-card-body {
+  margin: 0;
+  padding: var(--spacing-s) var(--spacing-xs);
+}
+
+.cards-related .cards-related-card-body p {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  color: var(--text-color);
+  line-height: 1.4;
+}
+
+/* Product name */
+.cards-related .cards-related-card-body p:first-child {
+  margin-bottom: var(--spacing-xs);
+  min-height: 2.8em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cards-related .cards-related-card-body p strong {
+  font-weight: 400;
+  font-size: var(--body-font-size-xs);
+}
+
+.cards-related-carousel > ul > li:hover .cards-related-card-body p:first-child {
+  text-decoration: underline;
+}
+
+/* Price */
+.cards-related .cards-related-card-body p:last-child {
+  font-weight: 500;
+  color: var(--text-color);
+  font-size: var(--body-font-size-s);
+}
+
+/* Tablet - slightly larger cards */
+@media (width >= 600px) {
+  .cards-related-carousel > ul > li {
+    flex: 0 0 200px;
+  }
+}
+
+/* Desktop - show more cards, still scrollable */
+@media (width >= 900px) {
+  .cards-related-carousel > ul > li {
+    flex: 0 0 220px;
+  }
+
+  .cards-related-carousel > ul {
+    gap: var(--spacing-l);
+  }
+}
+
+/* Large Desktop */
+@media (width >= 1200px) {
+  .cards-related-carousel > ul > li {
+    flex: 0 0 200px;
+  }
+}
+
+/* Related Categories Section */
+.section:has(.cards-related) + .section h2 {
+  font-size: var(--heading-font-size-m);
+  font-weight: 500;
+  margin-bottom: var(--spacing-m);
+}
+
+.section:has(.cards-related) + .section p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-m);
+  font-size: var(--body-font-size-s);
+}
+
+.section:has(.cards-related) + .section p a {
+  color: var(--text-color);
+  text-decoration: underline;
+}
+
+.section:has(.cards-related) + .section p a:hover {
+  color: var(--link-hover-color);
 }

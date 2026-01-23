@@ -1,61 +1,150 @@
+/* Accordion Product - Jared PDP Style */
+.accordion-product {
+  margin: var(--spacing-xl) 0;
+}
+
 .accordion-product details {
-  border: 1px solid #dadada;
+  border: none;
+  border-top: 1px solid var(--border-color);
+}
+
+.accordion-product details:last-child {
+  border-bottom: 1px solid var(--border-color);
 }
 
 /* stylelint-disable-next-line no-descending-specificity */
 .accordion-product details + details {
-  margin-top: 24px;
-}
-
-.accordion-product details p {
-  margin-bottom: 0.8em;
+  margin-top: 0;
 }
 
 .accordion-product details summary {
   position: relative;
-  padding: 0 16px;
-  padding-right: 46px;
+  padding: var(--spacing-m) 0;
+  padding-right: 40px;
   cursor: pointer;
   list-style: none;
-  overflow: auto;
+  font-size: var(--body-font-size-m);
+  font-weight: 500;
+  color: var(--text-color);
   transition: background-color 0.2s;
 }
 
+.accordion-product details summary h4 {
+  margin: 0;
+  font-size: var(--body-font-size-m);
+  font-weight: 500;
+}
+
 .accordion-product details[open] summary {
-  background-color: var(--light-color);
+  background-color: transparent;
 }
 
 .accordion-product details summary:focus,
 .accordion-product details summary:hover {
-  background-color: var(--light-color);
+  background-color: transparent;
+  color: var(--link-hover-color);
 }
 
 .accordion-product details summary::-webkit-details-marker {
   display: none;
 }
 
+/* Chevron icon */
 .accordion-product details summary::after {
   content: '';
   position: absolute;
   top: 50%;
-  right: 18px;
-  transform: translateY(-50%) rotate(135deg);
-  width: 6px;
-  height: 6px;
-  border: 2px solid;
-  border-width: 2px 2px 0 0;
-  transition: transform 0.2s;
+  right: 0;
+  transform: translateY(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--text-color);
+  border-width: 0 2px 2px 0;
+  transition: transform 0.2s ease;
 }
 
 .accordion-product details[open] summary::after {
-  transform: translateY(-50%) rotate(-45deg);
+  transform: translateY(-50%) rotate(-135deg);
 }
 
+/* Accordion content */
 .accordion-product details .accordion-product-item-body {
-  padding: 0 16px;
+  padding: 0 0 var(--spacing-l);
 }
 
 .accordion-product details[open] .accordion-product-item-body {
-  border-top: 1px solid #dadada;
+  border-top: none;
   background-color: var(--background-color);
+}
+
+.accordion-product details p {
+  margin: 0 0 var(--spacing-m);
+  font-size: var(--body-font-size-s);
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+.accordion-product details p:last-child {
+  margin-bottom: 0;
+}
+
+/* Feature list styling */
+.accordion-product details ul {
+  margin: 0 0 var(--spacing-m);
+  padding-left: var(--spacing-l);
+}
+
+.accordion-product details li {
+  font-size: var(--body-font-size-s);
+  line-height: 1.8;
+  color: var(--text-color);
+}
+
+/* Strong labels in details */
+.accordion-product details strong {
+  font-weight: 500;
+  color: var(--text-color);
+  display: block;
+  margin-top: var(--spacing-m);
+  margin-bottom: var(--spacing-xs);
+}
+
+.accordion-product details strong:first-child {
+  margin-top: 0;
+}
+
+/* Desktop styles */
+@media (width >= 900px) {
+  .accordion-product {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .accordion-product details {
+    flex: 1;
+    border: none;
+    border-right: 1px solid var(--border-color);
+  }
+
+  .accordion-product details:last-child {
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .accordion-product details summary {
+    text-align: center;
+    padding: var(--spacing-m) var(--spacing-l);
+    padding-right: var(--spacing-l);
+  }
+
+  .accordion-product details summary::after {
+    display: none;
+  }
+
+  .accordion-product details .accordion-product-item-body {
+    padding: var(--spacing-l);
+  }
 }
