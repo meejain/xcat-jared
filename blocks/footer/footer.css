@@ -1,53 +1,63 @@
-/* Jared Footer Styles */
+/* Jared Footer Styles - Matching jared.com */
 
 footer {
-  background-color: var(--text-color);
-  color: var(--background-color);
+  background-color: #f8f8f8;
+  color: var(--text-color);
   font-size: var(--body-font-size-xs);
+  border-top: 1px solid var(--border-color);
 }
 
 footer .footer > div {
   margin: auto;
   max-width: 1200px;
-  padding: 48px 24px 24px;
+  padding: 40px 24px 24px;
 }
 
 footer .footer h1 {
   display: none;
 }
 
+/* Footer columns container */
+footer .footer .default-content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px 24px;
+}
+
+/* Individual footer columns */
+footer .footer .footer-column {
+  min-width: 0;
+}
+
+/* Column headings */
 footer .footer h2 {
-  font-size: var(--body-font-size-s);
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin: 0 0 16px;
-  color: var(--background-color);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-color);
 }
 
 footer .footer p {
   margin: 0;
 }
 
+/* Links */
 footer .footer a {
-  color: var(--background-color);
+  color: var(--text-color);
   text-decoration: none;
-  opacity: 0.8;
-  transition: opacity 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 footer .footer a:hover {
-  opacity: 1;
+  color: var(--link-hover-color);
   text-decoration: underline;
 }
 
-/* Footer columns layout */
-footer .footer .default-content-wrapper {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-}
-
+/* Link lists */
 footer .footer ul {
   list-style: none;
   padding: 0;
@@ -55,87 +65,111 @@ footer .footer ul {
 }
 
 footer .footer ul li {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 footer .footer ul li a {
-  font-size: var(--body-font-size-xs);
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Bold text in payment options */
+footer .footer ul li strong {
+  display: block;
+  font-weight: 600;
+}
+
+footer .footer ul li a strong {
+  display: inline;
 }
 
 /* Horizontal rule separator */
 footer .footer hr {
-  border: none;
-  border-top: 1px solid rgb(255 255 255 / 20%);
-  margin: 32px 0;
+  display: none;
 }
 
-/* Social links section - Connect With Us */
-footer .footer .default-content-wrapper h2 + ul {
-  margin-top: 0;
+/* Social icons section - Follow Us */
+footer .footer .footer-social {
+  grid-column: span 1;
 }
 
-/* Style social links after "Connect With Us" heading */
-footer .footer .default-content-wrapper:has(h2:first-child) h2:first-child + ul {
-  display: flex;
-  flex-wrap: wrap;
+footer .footer .footer-social h2 {
+  margin-bottom: 20px;
+}
+
+footer .footer .footer-social ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
-  justify-content: flex-start;
 }
 
-footer .footer .default-content-wrapper:has(h2:first-child) h2:first-child + ul li {
+footer .footer .footer-social ul li {
   margin: 0;
 }
 
-footer .footer .default-content-wrapper:has(h2:first-child) h2:first-child + ul a {
-  display: inline-block;
-  padding: 8px 16px;
-  border: 1px solid rgb(255 255 255 / 30%);
-  border-radius: 4px;
-  font-size: var(--body-font-size-xs);
-  transition: all 0.2s ease;
+footer .footer .footer-social ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  transition: opacity 0.2s ease;
 }
 
-footer .footer .default-content-wrapper:has(h2:first-child) h2:first-child + ul a:hover {
-  background-color: rgb(255 255 255 / 10%);
-  border-color: rgb(255 255 255 / 50%);
+footer .footer .footer-social ul li a:hover {
+  opacity: 0.7;
   text-decoration: none;
 }
 
+footer .footer .footer-social .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+footer .footer .footer-social .icon img {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0);
+}
+
 /* Bottom legal section */
-footer .footer > div > .default-content-wrapper:last-child {
+footer .footer .section:last-child .default-content-wrapper {
+  display: block;
   text-align: center;
   padding-top: 24px;
-  border-top: 1px solid rgb(255 255 255 / 20%);
+  margin-top: 32px;
+  border-top: 1px solid var(--border-color);
 }
 
-footer .footer > div > .default-content-wrapper:last-child p {
-  font-size: var(--body-font-size-xs);
-  opacity: 0.7;
+footer .footer .section:last-child .default-content-wrapper p {
+  font-size: 12px;
+  color: var(--text-color);
 }
 
-footer .footer > div > .default-content-wrapper:last-child p:last-child {
-  margin-top: 16px;
+footer .footer .section:last-child .default-content-wrapper p::before {
+  content: "© JARED.COM ";
+  font-weight: 600;
 }
 
-footer .footer > div > .default-content-wrapper:last-child p:last-child a {
+footer .footer .section:last-child .default-content-wrapper a {
   margin: 0 8px;
+  font-size: 12px;
 }
 
-/* Copyright text */
-footer .footer > div > .default-content-wrapper:last-child {
-  margin-top: 24px;
-}
-
-/* Tablet and up */
-@media (width >= 600px) {
+/* Tablet */
+@media (min-width: 600px) {
   footer .footer .default-content-wrapper {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  footer .footer .footer-social ul {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 /* Desktop */
-@media (width >= 900px) {
+@media (min-width: 900px) {
   footer .footer > div {
     padding: 48px 32px 24px;
   }
@@ -143,16 +177,19 @@ footer .footer > div > .default-content-wrapper:last-child {
   footer .footer .default-content-wrapper {
     grid-template-columns: repeat(3, 1fr);
   }
-}
 
-/* Large Desktop */
-@media (width >= 1200px) {
-  footer .footer .default-content-wrapper {
-    grid-template-columns: repeat(5, 1fr);
+  footer .footer .footer-social ul {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* Connect section heading */
-footer .footer h2:last-of-type {
-  margin-top: 24px;
+/* Large Desktop */
+@media (min-width: 1200px) {
+  footer .footer .default-content-wrapper {
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  footer .footer .footer-social {
+    grid-column: span 1;
+  }
 }
