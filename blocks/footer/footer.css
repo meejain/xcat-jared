@@ -1,20 +1,165 @@
+/* Jared Footer Styles */
+
 footer {
-  background-color: var(--light-color);
+  background-color: var(--text-color);
+  color: var(--background-color);
   font-size: var(--body-font-size-xs);
 }
 
 footer .footer > div {
   margin: auto;
   max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 48px 24px 24px;
+}
+
+footer .footer h1 {
+  display: none;
+}
+
+footer .footer h2 {
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 16px;
+  color: var(--background-color);
 }
 
 footer .footer p {
   margin: 0;
 }
 
+footer .footer a {
+  color: var(--background-color);
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+footer .footer a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Footer columns layout */
+footer .footer .default-content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+footer .footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer .footer ul li {
+  margin-bottom: 8px;
+}
+
+footer .footer ul li a {
+  font-size: var(--body-font-size-xs);
+  line-height: 1.6;
+}
+
+/* Horizontal rule separator */
+footer .footer hr {
+  border: none;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  margin: 32px 0;
+}
+
+/* Social links section */
+footer .footer ul:has(img) {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+footer .footer ul:has(img) li {
+  margin: 0;
+}
+
+footer .footer ul:has(img) a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+footer .footer ul:has(img) a:hover {
+  background-color: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 50%);
+}
+
+footer .footer ul:has(img) img {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+}
+
+/* Bottom legal section */
+footer .footer > div > .default-content-wrapper:last-child {
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+footer .footer > div > .default-content-wrapper:last-child p {
+  font-size: var(--body-font-size-xs);
+  opacity: 0.7;
+}
+
+footer .footer > div > .default-content-wrapper:last-child p:last-child {
+  margin-top: 16px;
+}
+
+footer .footer > div > .default-content-wrapper:last-child p:last-child a {
+  margin: 0 8px;
+}
+
+/* RJC Logo */
+footer .footer > div > .default-content-wrapper:last-child img {
+  height: 40px;
+  width: auto;
+  margin-bottom: 16px;
+  filter: brightness(0) invert(1);
+  opacity: 0.7;
+}
+
+/* Tablet and up */
+@media (width >= 600px) {
+  footer .footer .default-content-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop */
 @media (width >= 900px) {
   footer .footer > div {
-    padding: 40px 32px 24px;
+    padding: 48px 32px 24px;
   }
+
+  footer .footer .default-content-wrapper {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Large Desktop */
+@media (width >= 1200px) {
+  footer .footer .default-content-wrapper {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Connect section heading */
+footer .footer h2:has(+ ul img),
+footer .footer h2 + ul:has(img) {
+  text-align: center;
 }
