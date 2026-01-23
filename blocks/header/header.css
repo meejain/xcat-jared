@@ -1,4 +1,4 @@
-/* Jared Header Styles */
+/* Jared Header Styles - 3-Row Mega Menu */
 
 /* header and nav layout */
 header .nav-wrapper {
@@ -12,24 +12,12 @@ header .nav-wrapper {
 
 header nav {
   box-sizing: border-box;
-  display: grid;
-  grid-template:
-    'hamburger brand tools' var(--nav-height)
-    'sections sections sections' 1fr / auto 1fr auto;
-  align-items: center;
-  gap: 0 24px;
-  margin: auto;
-  max-width: 1248px;
-  height: var(--nav-height);
-  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
   font-family: var(--body-font-family);
 }
 
 header nav[aria-expanded='true'] {
-  grid-template:
-    'hamburger brand' var(--nav-height)
-    'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
   overflow-y: auto;
   min-height: 100dvh;
 }
@@ -37,14 +25,6 @@ header nav[aria-expanded='true'] {
 @media (width >= 900px) {
   header .nav-wrapper {
     position: sticky;
-  }
-
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
-    max-width: 1264px;
-    padding: 0 32px;
   }
 
   header nav[aria-expanded='true'] {
@@ -70,12 +50,16 @@ header nav a:hover {
   color: var(--link-hover-color);
 }
 
-/* hamburger */
+/* hamburger - shown in brand row on mobile */
 header nav .nav-hamburger {
-  grid-area: hamburger;
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
   height: 22px;
   display: flex;
   align-items: center;
+  z-index: 10;
 }
 
 header nav .nav-hamburger button {
@@ -152,14 +136,35 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
   }
 }
 
-/* brand */
+/* ============================================
+   ROW 2: BRAND BAR (Logo + Search + Favorites/Cart)
+   ============================================ */
 header .nav-brand {
-  grid-area: brand;
-  flex-basis: 140px;
-  font-size: var(--heading-font-size-m);
-  font-weight: 700;
-  line-height: 1;
-  text-align: center;
+  background-color: var(--background-color);
+  padding: 16px;
+  padding-left: 50px; /* Space for hamburger on mobile */
+  order: 2;
+  position: relative;
+}
+
+header .nav-brand .default-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 24px;
+}
+
+/* Hide the "Navigation" h1 heading */
+header .nav-brand h1 {
+  display: none;
+}
+
+/* Logo - first paragraph with image */
+header .nav-brand p:first-of-type {
+  flex: 0 0 auto;
+  margin: 0;
 }
 
 header .nav-brand a {
@@ -167,8 +172,87 @@ header .nav-brand a {
 }
 
 header nav .nav-brand img {
-  width: 140px;
+  width: 120px;
   height: auto;
+}
+
+/* Tools list (Favorites, Cart) */
+header .nav-brand ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header .nav-brand ul a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-color);
+  white-space: nowrap;
+}
+
+/* Icons in brand bar */
+header .nav-brand .icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+header .nav-brand .icon img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Search bar in brand bar */
+header .nav-brand .nav-search {
+  display: none;
+  flex: 1;
+  max-width: 400px;
+  position: relative;
+}
+
+header .nav-brand .nav-search .icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+header .nav-brand .nav-search .icon img {
+  width: 18px;
+  height: 18px;
+  opacity: 0.6;
+}
+
+header .nav-brand .nav-search input {
+  width: 100%;
+  padding: 10px 12px 10px 40px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: var(--body-font-family);
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+header .nav-brand .nav-search input::placeholder {
+  color: var(--text-color);
+  opacity: 0.6;
+}
+
+header .nav-brand .nav-search input:focus {
+  outline: none;
+  border-color: var(--text-color);
+}
+
+@media (width >= 900px) {
+  header .nav-brand .nav-search {
+    display: flex;
+  }
 }
 
 /* For text-based logo fallback */
@@ -180,10 +264,29 @@ header .nav-brand a:not(:has(img)) {
   text-transform: uppercase;
 }
 
-/* sections */
+@media (width >= 900px) {
+  header .nav-brand {
+    padding: 20px 32px;
+    padding-left: 32px; /* Remove extra hamburger space on desktop */
+  }
+
+  header .nav-brand .default-content-wrapper {
+    justify-content: space-between;
+  }
+
+  header nav .nav-brand img {
+    width: 140px;
+  }
+}
+
+/* ============================================
+   ROW 3: MAIN NAVIGATION (Valentine's Day, Engagement, etc.)
+   ============================================ */
 header nav .nav-sections {
-  grid-area: sections;
-  flex: 1 1 auto;
+  background-color: var(--background-color);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  order: 3;
   display: none;
   visibility: hidden;
 }
@@ -191,25 +294,58 @@ header nav .nav-sections {
 header nav[aria-expanded='true'] .nav-sections {
   display: block;
   visibility: visible;
-  align-self: start;
+  padding: 0 16px;
 }
 
 header nav .nav-sections ul {
   list-style: none;
   padding-left: 0;
   font-size: var(--body-font-size-s);
+  margin: 0;
 }
 
-header nav .nav-sections ul > li {
+header nav .nav-sections > .default-content-wrapper > ul > li {
   font-weight: 500;
 }
 
-header nav .nav-sections ul > li > ul {
+header nav .nav-sections > .default-content-wrapper > ul > li > ul {
   margin-top: 0;
 }
 
-header nav .nav-sections ul > li > ul > li {
+header nav .nav-sections > .default-content-wrapper > ul > li > ul > li {
+  font-weight: 600;
+  font-size: var(--body-font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-color);
+  padding: 12px 0 8px;
+  border-bottom: none;
+}
+
+/* Third level - actual links */
+header nav .nav-sections > .default-content-wrapper > ul > li > ul > li > ul {
+  margin: 0;
+  padding: 0;
+}
+
+header nav .nav-sections > .default-content-wrapper > ul > li > ul > li > ul > li {
   font-weight: 400;
+  font-size: var(--body-font-size-xs);
+  text-transform: none;
+  letter-spacing: normal;
+  padding: 4px 0;
+}
+
+header nav .nav-sections > .default-content-wrapper > ul > li > ul > li > ul > li a {
+  font-weight: 400;
+  font-size: var(--body-font-size-xs);
+  color: var(--text-color);
+  opacity: 0.85;
+}
+
+header nav .nav-sections > .default-content-wrapper > ul > li > ul > li > ul > li a:hover {
+  opacity: 1;
+  color: var(--link-hover-color);
 }
 
 @media (width >= 900px) {
@@ -217,10 +353,16 @@ header nav .nav-sections ul > li > ul > li {
     display: block;
     visibility: visible;
     white-space: nowrap;
+    padding: 0 32px;
+  }
+
+  header nav .nav-sections .default-content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
   }
 
   header nav[aria-expanded='true'] .nav-sections {
-    align-self: unset;
+    padding: 0 32px;
   }
 
   header nav .nav-sections .nav-drop {
@@ -233,7 +375,7 @@ header nav .nav-sections ul > li > ul > li {
     content: '';
     display: inline-block;
     position: absolute;
-    top: 0.4em;
+    top: 0.5em;
     right: 2px;
     transform: rotate(135deg);
     width: 5px;
@@ -245,14 +387,16 @@ header nav .nav-sections ul > li > ul > li {
 
   header nav .nav-sections .nav-drop[aria-expanded='true']::after {
     top: unset;
-    bottom: 0.4em;
+    bottom: 0.5em;
     transform: rotate(315deg);
   }
 
-  header nav .nav-sections ul {
+  header nav .nav-sections > .default-content-wrapper > ul {
     display: flex;
-    gap: 20px;
+    justify-content: center;
+    gap: 28px;
     margin: 0;
+    padding: 12px 0;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li {
@@ -260,29 +404,84 @@ header nav .nav-sections ul > li > ul > li {
     position: relative;
   }
 
+  header nav .nav-sections .default-content-wrapper > ul > li > a {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  /* Mega menu dropdown */
   header nav .nav-sections .default-content-wrapper > ul > li > ul {
     display: none;
     position: relative;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true'] > ul {
-    display: block;
-    position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 700px;
+    max-width: 900px;
+    top: auto;
+    margin-top: 12px;
+    padding: 24px 32px;
     background-color: var(--background-color);
     border: 1px solid var(--border-color);
     white-space: initial;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+    gap: 0 32px;
+    z-index: 1000;
   }
 
+  /* Category columns */
+  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
+    flex: 0 0 auto;
+    min-width: 160px;
+    max-width: 200px;
+    padding: 0 0 16px;
+  }
+
+  /* Category header - not a link, just text */
+  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  /* Third level links in mega menu */
+  header nav .nav-sections .default-content-wrapper > ul > li > ul > li > ul {
+    display: block;
+    margin-top: 8px;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > ul > li > ul > li {
+    padding: 6px 0;
+    margin: 0;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > ul > li > ul > li a {
+    font-size: 13px;
+    font-weight: 400;
+    display: block;
+    transition: color 0.15s ease;
+  }
+
+  /* Arrow pointer on mega menu */
   header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
     content: '';
     position: absolute;
     top: -8px;
-    left: 16px;
+    left: 50%;
+    transform: translateX(-50%);
     width: 0;
     height: 0;
     border-left: 8px solid transparent;
@@ -290,45 +489,261 @@ header nav .nav-sections ul > li > ul > li {
     border-bottom: 8px solid var(--background-color);
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
-    padding: 8px 0;
+  /* Keep dropdown open when hovering */
+  header nav .nav-sections .default-content-wrapper > ul > li:hover > ul,
+  header nav .nav-sections .default-content-wrapper > ul > li:focus-within > ul {
+    display: flex;
   }
 }
 
-/* tools */
-header nav .nav-tools {
-  grid-area: tools;
-  display: flex;
-  gap: 16px;
-  align-items: center;
+
+/* Larger screens - wider mega menu */
+@media (width >= 1200px) {
+  header nav .nav-sections .default-content-wrapper > ul > li[aria-expanded='true'] > ul {
+    min-width: 800px;
+    max-width: 1000px;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
+    min-width: 180px;
+  }
 }
 
-header nav .nav-tools a {
+/* ============================================
+   ROW 0: PROMO BANNER CAROUSEL
+   ============================================ */
+header nav .nav-promo {
+  background-color: #006055;
+  color: #fff;
+  order: 0;
+  position: relative;
+  padding: 10px 16px;
+}
+
+header nav .nav-promo .default-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+header nav .nav-promo h1 {
+  display: none;
+}
+
+header nav .nav-promo ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header nav .nav-promo li {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Carousel slide animations */
+header nav .nav-promo li.promo-slide {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+header nav .nav-promo li.promo-slide.active {
+  position: relative;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+header nav .nav-promo li.promo-slide.slide-out {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+header nav .nav-promo a {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+header nav .nav-promo a:hover {
+  text-decoration: underline;
+}
+
+/* Smaller exclusions text */
+header nav .nav-promo li a:last-child {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+/* Promo carousel controls - positioned inline on left side */
+header nav .nav-promo .promo-carousel-controls {
   display: flex;
   align-items: center;
   gap: 4px;
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
-header nav .nav-tools .icon {
-  width: 20px;
-  height: 20px;
-}
-
-/* Search styles */
-header nav .nav-tools .search-icon {
+header nav .nav-promo .promo-nav-btn,
+header nav .nav-promo .promo-play-pause {
+  background: transparent;
+  border: none;
+  color: #fff;
   cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Mobile tools in expanded menu */
-@media (width < 900px) {
-  header nav[aria-expanded='true'] .nav-tools {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 16px 0;
-    border-top: 1px solid var(--border-color);
+header nav .nav-promo .promo-nav-btn:hover,
+header nav .nav-promo .promo-play-pause:hover {
+  opacity: 1;
+}
+
+header nav .nav-promo .promo-nav-btn svg,
+header nav .nav-promo .promo-play-pause svg {
+  display: block;
+}
+
+header nav .nav-promo .pause-icon,
+header nav .nav-promo .play-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile - adjust promo banner */
+@media (width < 600px) {
+  header nav .nav-promo {
+    padding: 8px 12px;
   }
 
-  header nav[aria-expanded='true'] .nav-tools a {
+  header nav .nav-promo a {
+    font-size: 11px;
+  }
+
+  header nav .nav-promo .promo-carousel-controls {
+    position: static;
+    transform: none;
+    justify-content: center;
+    margin-top: 6px;
+  }
+}
+
+/* ============================================
+   ROW 1: UTILITY BAR (Find a Store, Help Center, etc.)
+   ============================================ */
+header nav .nav-utility {
+  display: none;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  order: 1;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Hide the "Navigation" h1 heading in utility bar */
+header nav .nav-utility h1 {
+  display: none;
+}
+
+/* Icons in utility bar */
+header nav .nav-utility .icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 6px;
+}
+
+header nav .nav-utility .icon img {
+  width: 14px;
+  height: 14px;
+}
+
+@media (width >= 900px) {
+  header nav .nav-utility {
+    display: block;
+    padding: 8px 32px;
+  }
+
+  header nav .nav-utility .default-content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  header nav .nav-utility ul {
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  header nav .nav-utility a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-color);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  header nav .nav-utility a:hover {
+    color: var(--link-hover-color);
+  }
+
+  header nav .nav-utility li {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Mobile - show utility in expanded menu */
+@media (width < 900px) {
+  header nav[aria-expanded='true'] .nav-utility {
+    display: block;
+    padding: 16px;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--background-color);
+    order: 10;
+  }
+
+  header nav[aria-expanded='true'] .nav-utility ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  header nav[aria-expanded='true'] .nav-utility li {
     padding: 8px 0;
   }
+
+  header nav[aria-expanded='true'] .nav-utility a {
+    color: var(--text-color);
+  }
 }
+

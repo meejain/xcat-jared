@@ -1,5 +1,39 @@
-import { getMetadata } from '../../scripts/aem.js';
+import { getMetadata, decorateIcons } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
+
+/**
+ * Convert :icon-name: syntax to span.icon.icon-name elements
+ * @param {Element} element Element to process for icon syntax
+ */
+function convertIconSyntax(element) {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, null, false);
+  const nodesToProcess = [];
+
+  while (walker.nextNode()) {
+    if (walker.currentNode.nodeValue.includes(':') && /:[\w-]+:/.test(walker.currentNode.nodeValue)) {
+      nodesToProcess.push(walker.currentNode);
+    }
+  }
+
+  nodesToProcess.forEach((textNode) => {
+    const text = textNode.nodeValue;
+    const parts = text.split(/(:[a-z-]+:)/gi);
+    if (parts.length > 1) {
+      const fragment = document.createDocumentFragment();
+      parts.forEach((part) => {
+        if (/^:[a-z-]+:$/i.test(part)) {
+          const iconName = part.slice(1, -1);
+          const span = document.createElement('span');
+          span.className = `icon icon-${iconName}`;
+          fragment.appendChild(span);
+        } else if (part) {
+          fragment.appendChild(document.createTextNode(part));
+        }
+      });
+      textNode.parentNode.replaceChild(fragment, textNode);
+    }
+  });
+}
 
 // media query match that indicates mobile/tablet width
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -110,7 +144,7 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
 export default async function decorate(block) {
   // load nav as fragment
   const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
+  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/content/nav';
   const fragment = await loadFragment(navPath);
 
   // decorate nav DOM
@@ -119,25 +153,200 @@ export default async function decorate(block) {
   nav.id = 'nav';
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
-  const classes = ['brand', 'sections', 'tools'];
-  classes.forEach((c, i) => {
-    const section = nav.children[i];
-    if (section) section.classList.add(`nav-${c}`);
-  });
+  // Convert :icon-name: syntax to spans and decorate icons
+  convertIconSyntax(nav);
+  decorateIcons(nav);
 
-  const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
-  if (brandLink) {
-    brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
+  // 4-row header structure:
+  // Row 0: Promo banner carousel
+  // Row 1: Utility links (Find a Store, Help Center, etc.)
+  // Row 2: Brand (Logo) + Tools (Favorites, Cart)
+  // Row 3: Main navigation sections
+  const sections = [...nav.children];
+
+  // First section: promo banner carousel
+  if (sections[0]) {
+    sections[0].classList.add('nav-promo');
+    // Set up carousel functionality
+    const promoItems = sections[0].querySelectorAll('li');
+    if (promoItems.length > 1) {
+      let currentSlide = 0;
+      let isPlaying = true;
+      let autoRotateInterval;
+
+      // Initialize slides with animation classes
+      promoItems.forEach((item, index) => {
+        item.classList.add('promo-slide');
+        if (index === 0) {
+          item.classList.add('active');
+        }
+      });
+
+      // Function to show a specific slide with animation
+      const showSlide = (index) => {
+        const prevSlide = currentSlide;
+        currentSlide = index;
+        if (currentSlide < 0) currentSlide = promoItems.length - 1;
+        if (currentSlide >= promoItems.length) currentSlide = 0;
+
+        // Animate out the previous slide (slide left)
+        promoItems[prevSlide].classList.add('slide-out');
+        promoItems[prevSlide].classList.remove('active');
+
+        // Animate in the new slide (from right)
+        promoItems[currentSlide].classList.add('active');
+
+        // Clean up slide-out class after animation
+        setTimeout(() => {
+          promoItems[prevSlide].classList.remove('slide-out');
+        }, 500);
+      };
+
+      // Auto-rotate function
+      const startAutoRotate = () => {
+        autoRotateInterval = setInterval(() => {
+          showSlide(currentSlide + 1);
+        }, 5000);
+      };
+
+      const stopAutoRotate = () => {
+        clearInterval(autoRotateInterval);
+      };
+
+      // Start auto-rotation
+      startAutoRotate();
+
+      // Create carousel controls container
+      const carouselControls = document.createElement('div');
+      carouselControls.className = 'promo-carousel-controls';
+
+      // Play/Pause button (on the left)
+      const playPauseBtn = document.createElement('button');
+      playPauseBtn.className = 'promo-play-pause';
+      playPauseBtn.setAttribute('aria-label', 'Pause carousel');
+      playPauseBtn.innerHTML = `
+        <span class="play-icon" style="display: none;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <polygon points="10,8 16,12 10,16" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="pause-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="8" y="7" width="3" height="10" fill="currentColor"/>
+            <rect x="13" y="7" width="3" height="10" fill="currentColor"/>
+          </svg>
+        </span>
+      `;
+      playPauseBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        const playIcon = playPauseBtn.querySelector('.play-icon');
+        const pauseIcon = playPauseBtn.querySelector('.pause-icon');
+        if (isPlaying) {
+          startAutoRotate();
+          playIcon.style.display = 'none';
+          pauseIcon.style.display = 'inline-flex';
+          playPauseBtn.setAttribute('aria-label', 'Pause carousel');
+        } else {
+          stopAutoRotate();
+          playIcon.style.display = 'inline-flex';
+          pauseIcon.style.display = 'none';
+          playPauseBtn.setAttribute('aria-label', 'Play carousel');
+        }
+      });
+
+      // Next button (on the right)
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'promo-nav-btn promo-next';
+      nextBtn.setAttribute('aria-label', 'Next slide');
+      nextBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+        </svg>
+      `;
+      nextBtn.addEventListener('click', () => {
+        showSlide(currentSlide + 1);
+        if (isPlaying) {
+          stopAutoRotate();
+          startAutoRotate();
+        }
+      });
+
+      // Append controls: play/pause on left, next on right
+      carouselControls.appendChild(playPauseBtn);
+      carouselControls.appendChild(nextBtn);
+      sections[0].appendChild(carouselControls);
+    }
+  }
+
+  // Second section: utility bar (Find a Store, Help Center, etc.)
+  if (sections[1]) {
+    sections[1].classList.add('nav-utility');
+  }
+
+  // Third section: brand (logo) + tools
+  if (sections[2]) {
+    sections[2].classList.add('nav-brand');
+    const brandLink = sections[2].querySelector('.button');
+    if (brandLink) {
+      brandLink.className = '';
+      brandLink.closest('.button-container').className = '';
+    }
+
+    // Convert search link to search form
+    const searchLink = sections[2].querySelector('a[href*="/search"]');
+    if (searchLink) {
+      const searchForm = document.createElement('form');
+      searchForm.className = 'nav-search';
+      searchForm.action = '/search';
+      searchForm.method = 'get';
+      searchForm.innerHTML = `
+        <span class="icon icon-search"></span>
+        <input type="search" name="q" placeholder="What can we help you find?" aria-label="Search">
+      `;
+      searchLink.parentElement.replaceWith(searchForm);
+      decorateIcons(searchForm);
+    }
+  }
+
+  // Fourth section: main navigation
+  if (sections[3]) {
+    sections[3].classList.add('nav-sections');
   }
 
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
+    // Set up main navigation items with dropdowns
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
-      if (navSection.querySelector('ul')) navSection.classList.add('nav-drop');
-      navSection.addEventListener('click', () => {
+      if (navSection.querySelector('ul')) {
+        navSection.classList.add('nav-drop');
+
+        // On desktop, use hover for mega-menu
         if (isDesktop.matches) {
+          navSection.addEventListener('mouseenter', () => {
+            toggleAllNavSections(navSections);
+            navSection.setAttribute('aria-expanded', 'true');
+          });
+
+          navSection.addEventListener('mouseleave', () => {
+            navSection.setAttribute('aria-expanded', 'false');
+          });
+        }
+      }
+
+      // Click handler for mobile and fallback
+      navSection.addEventListener('click', (e) => {
+        if (isDesktop.matches) {
+          // On desktop, clicking the main link should navigate
+          if (e.target.closest('a') && e.target.closest('li') === navSection) {
+            return;
+          }
+          const expanded = navSection.getAttribute('aria-expanded') === 'true';
+          toggleAllNavSections(navSections);
+          navSection.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        } else {
+          // On mobile, toggle the dropdown
           const expanded = navSection.getAttribute('aria-expanded') === 'true';
           toggleAllNavSections(navSections);
           navSection.setAttribute('aria-expanded', expanded ? 'false' : 'true');
@@ -155,6 +364,7 @@ export default async function decorate(block) {
   hamburger.addEventListener('click', () => toggleMenu(nav, navSections));
   nav.prepend(hamburger);
   nav.setAttribute('aria-expanded', 'false');
+
   // prevent mobile nav behavior on window resize
   toggleMenu(nav, navSections, isDesktop.matches);
   isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
