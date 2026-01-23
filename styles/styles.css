@@ -99,6 +99,10 @@ header {
   height: var(--nav-height);
 }
 
+main {
+  margin-top: 40px;
+}
+
 header .header,
 footer .footer {
   visibility: hidden;

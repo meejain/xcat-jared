@@ -16,6 +16,32 @@ export default function decorate(block) {
     const optimizedPic = createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]);
     img.closest('picture').replaceWith(optimizedPic);
   });
+
+  // Add favorite heart button to each card
+  [...ul.children].forEach((li) => {
+    const imageDiv = li.querySelector('.cards-related-card-image');
+    if (imageDiv) {
+      const heartBtn = document.createElement('button');
+      heartBtn.className = 'favorite-heart-btn';
+      heartBtn.setAttribute('aria-label', 'Add to favorites');
+      heartBtn.innerHTML = '<i class="fa-regular fa-heart"></i>';
+      
+      heartBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        heartBtn.classList.toggle('active');
+        if (heartBtn.classList.contains('active')) {
+          heartBtn.innerHTML = '<i class="fa-solid fa-heart"></i>';
+          heartBtn.setAttribute('aria-label', 'Remove from favorites');
+        } else {
+          heartBtn.innerHTML = '<i class="fa-regular fa-heart"></i>';
+          heartBtn.setAttribute('aria-label', 'Add to favorites');
+        }
+      });
+      
+      imageDiv.appendChild(heartBtn);
+    }
+  });
+
   block.textContent = '';
 
   // Create carousel container
@@ -35,7 +61,7 @@ export default function decorate(block) {
   nextBtn.innerHTML = '<span class="nav-arrow">›</span>';
 
   // Add click handlers for navigation
-  const scrollAmount = 240; // Width of card + gap
+  const scrollAmount = 324; // Width of card + gap (300px card + 24px gap)
 
   prevBtn.addEventListener('click', () => {
     ul.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
@@ -59,7 +85,27 @@ export default function decorate(block) {
   // Initial visibility check after render
   setTimeout(updateNavVisibility, 100);
 
-  block.append(prevBtn);
+  // Create navigation wrapper
+  const navWrapper = document.createElement('div');
+  navWrapper.className = 'cards-related-nav-wrapper';
+  navWrapper.append(prevBtn);
+  navWrapper.append(nextBtn);
+
+  // Create header row with title and navigation
+  const headerRow = document.createElement('div');
+  headerRow.className = 'cards-related-header';
+
+  // Find the heading - it's a sibling in the parent div
+  const parentDiv = block.parentElement;
+  if (parentDiv) {
+    const heading = parentDiv.querySelector('h2, h3');
+    if (heading) {
+      headerRow.append(heading);
+    }
+  }
+
+  headerRow.append(navWrapper);
+
+  block.append(headerRow);
   block.append(carouselContainer);
-  block.append(nextBtn);
 }
