@@ -41,8 +41,8 @@
   --heading-font-size-s: 18px;
   --heading-font-size-xs: 16px;
 
-  /* nav height */
-  --nav-height: 64px;
+  /* nav height - adjusted for 4-row header (promo + utility + brand + nav) */
+  --nav-height: 200px;
 
   /* spacing */
   --spacing-xs: 4px;
@@ -198,7 +198,7 @@ main > div > p:first-child a[href*="jared.com"]:hover {
 
 /* Promo/Info Bar - Shipping & Returns */
 main > div:first-of-type:has(p) {
-  background-color: var(--light-color);
+  background-color: white;
   padding: var(--spacing-m) var(--spacing-l);
   display: flex;
   justify-content: center;
@@ -314,6 +314,10 @@ button.text-link:hover {
   background: none;
 }
 
+main {
+  margin-top: var(--nav-height);
+}
+
 main img {
   max-width: 100%;
   width: auto;
@@ -355,6 +359,7 @@ main > .section:first-of-type {
 @media (width >= 1200px) {
   main > .section > div {
     padding: 0 48px;
+    max-width: 1400px;
   }
 }
 

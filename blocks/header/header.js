@@ -1,4 +1,4 @@
-import { getMetadata, decorateIcons } from '../../scripts/aem.js';
+import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 /**
@@ -144,7 +144,7 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
 export default async function decorate(block) {
   // load nav as fragment
   const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/content/nav';
+  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
   const fragment = await loadFragment(navPath);
 
   // decorate nav DOM
@@ -155,7 +155,24 @@ export default async function decorate(block) {
 
   // Convert :icon-name: syntax to spans and decorate icons
   convertIconSyntax(nav);
-  decorateIcons(nav);
+  // Only decorate icons that don't already have images
+  const iconsToDecorate = nav.querySelectorAll('span.icon');
+  iconsToDecorate.forEach((icon) => {
+    // Skip if icon already has an img element
+    if (icon.querySelector('img')) return;
+    
+    const iconName = Array.from(icon.classList).find((c) => c.startsWith('icon-'))?.substring(5);
+    if (iconName) {
+      const img = document.createElement('img');
+      img.dataset.iconName = iconName;
+      img.src = `${window.hlx.codeBasePath}/icons/${iconName}.svg`;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.width = 16;
+      img.height = 16;
+      icon.append(img);
+    }
+  });
 
   // 4-row header structure:
   // Row 0: Promo banner carousel
@@ -306,7 +323,18 @@ export default async function decorate(block) {
         <input type="search" name="q" placeholder="What can we help you find?" aria-label="Search">
       `;
       searchLink.parentElement.replaceWith(searchForm);
-      decorateIcons(searchForm);
+      // Only decorate search icon if it doesn't have an image
+      const searchIcon = searchForm.querySelector('.icon-search');
+      if (searchIcon && !searchIcon.querySelector('img')) {
+        const img = document.createElement('img');
+        img.dataset.iconName = 'search';
+        img.src = `${window.hlx.codeBasePath}/icons/search.svg`;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.width = 18;
+        img.height = 18;
+        searchIcon.append(img);
+      }
     }
   }
 

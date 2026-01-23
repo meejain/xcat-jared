@@ -151,9 +151,10 @@ header .nav-brand .default-content-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   gap: 24px;
+  padding: 0 16px;
 }
 
 /* Hide the "Navigation" h1 heading */
@@ -266,12 +267,14 @@ header .nav-brand a:not(:has(img)) {
 
 @media (width >= 900px) {
   header .nav-brand {
-    padding: 20px 32px;
-    padding-left: 32px; /* Remove extra hamburger space on desktop */
+    padding: 20px 0;
+    padding-left: 0;
   }
 
   header .nav-brand .default-content-wrapper {
     justify-content: space-between;
+    max-width: 1400px;
+    padding: 0 48px;
   }
 
   header nav .nav-brand img {
@@ -283,7 +286,7 @@ header .nav-brand a:not(:has(img)) {
    ROW 3: MAIN NAVIGATION (Valentine's Day, Engagement, etc.)
    ============================================ */
 header nav .nav-sections {
-  background-color: var(--background-color);
+  background-color: #f8f8f7;
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
   order: 3;
@@ -353,63 +356,70 @@ header nav .nav-sections > .default-content-wrapper > ul > li > ul > li > ul > l
     display: block;
     visibility: visible;
     white-space: nowrap;
-    padding: 0 32px;
+    padding: 0;
   }
 
   header nav .nav-sections .default-content-wrapper {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
+    padding: 0 48px;
+    box-sizing: content-box;
   }
 
   header nav[aria-expanded='true'] .nav-sections {
-    padding: 0 32px;
+    padding: 0;
   }
 
   header nav .nav-sections .nav-drop {
     position: relative;
-    padding-right: 16px;
     cursor: pointer;
-  }
-
-  header nav .nav-sections .nav-drop::after {
-    content: '';
-    display: inline-block;
-    position: absolute;
-    top: 0.5em;
-    right: 2px;
-    transform: rotate(135deg);
-    width: 5px;
-    height: 5px;
-    border: 1px solid currentcolor;
-    border-radius: 0 1px 0 0;
-    border-width: 1px 1px 0 0;
-  }
-
-  header nav .nav-sections .nav-drop[aria-expanded='true']::after {
-    top: unset;
-    bottom: 0.5em;
-    transform: rotate(315deg);
   }
 
   header nav .nav-sections > .default-content-wrapper > ul {
     display: flex;
     justify-content: center;
-    gap: 28px;
+    gap: 0;
     margin: 0;
-    padding: 12px 0;
+    padding: 0;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li {
-    flex: 0 1 auto;
+    flex: 0 0 auto;
     position: relative;
+    padding: 10px 20px 8px 20px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease;
   }
 
+  header nav .nav-sections .default-content-wrapper > ul > li:hover,
+  header nav .nav-sections .default-content-wrapper > ul > li:focus {
+    border-bottom-color: var(--text-color);
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > p {
+    margin: 0;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > p > a,
   header nav .nav-sections .default-content-wrapper > ul > li > a {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     white-space: nowrap;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: var(--text-color);
+    text-decoration: none;
+    display: inline;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > p > a:hover,
+  header nav .nav-sections .default-content-wrapper > ul > li > a:hover {
+    color: var(--text-color);
+    background: none;
   }
 
   /* Mega menu dropdown */
@@ -524,9 +534,11 @@ header nav .nav-promo .default-content-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   position: relative;
+  padding: 0 48px;
+  box-sizing: content-box;
 }
 
 header nav .nav-promo h1 {
@@ -683,12 +695,13 @@ header nav .nav-utility .icon img {
 @media (width >= 900px) {
   header nav .nav-utility {
     display: block;
-    padding: 8px 32px;
+    padding: 8px 0;
   }
 
   header nav .nav-utility .default-content-wrapper {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
+    padding: 0 48px;
   }
 
   header nav .nav-utility ul {
