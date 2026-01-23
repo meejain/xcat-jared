@@ -77,13 +77,12 @@ export default async function decorate(block) {
   decorateIcons(footer);
 
   // Reorganize footer content into columns
-  // Find the main content wrapper (first default-content-wrapper)
   const mainWrapper = footer.querySelector('.default-content-wrapper');
   if (mainWrapper) {
     const columns = [];
     let currentColumn = null;
 
-    // Group h2 + following ul into column divs
+    // Group h2/h3 + following ul into column divs
     Array.from(mainWrapper.children).forEach((child) => {
       if (child.tagName === 'H2') {
         // Start a new column
@@ -91,8 +90,8 @@ export default async function decorate(block) {
         currentColumn.className = 'footer-column';
         currentColumn.appendChild(child.cloneNode(true));
         columns.push(currentColumn);
-      } else if (child.tagName === 'UL' && currentColumn) {
-        // Add list to current column
+      } else if (currentColumn) {
+        // Add any following content (H3, UL, P) to current column
         currentColumn.appendChild(child.cloneNode(true));
       }
     });

@@ -4,7 +4,7 @@ footer {
   background-color: #f8f8f8;
   color: var(--text-color);
   font-size: var(--body-font-size-xs);
-  border-top: 1px solid var(--border-color);
+  border-top: 2px solid #101820;
 }
 
 footer .footer > div {
@@ -37,7 +37,7 @@ footer .footer h2 {
   letter-spacing: 0.05em;
   margin: 0 0 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid #2d2926;
   color: var(--text-color);
 }
 
@@ -186,10 +186,42 @@ footer .footer .section:last-child .default-content-wrapper a {
 /* Large Desktop */
 @media (min-width: 1200px) {
   footer .footer .default-content-wrapper {
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: 1fr 1fr 1fr 1.2fr 1fr;
+    gap: 32px;
+  }
+
+  /* Ensure columns are in correct order */
+  footer .footer .footer-column:nth-child(1) {
+    order: 1; /* CUSTOMER SERVICES */
+  }
+
+  footer .footer .footer-column:nth-child(2) {
+    order: 2; /* JARED STORE SERVICES */
+  }
+
+  footer .footer .footer-column:nth-child(3) {
+    order: 3; /* ABOUT US */
+  }
+
+  footer .footer .footer-column:nth-child(4) {
+    order: 4; /* PROMOTIONS */
   }
 
   footer .footer .footer-social {
+    order: 5; /* FOLLOW US - last */
     grid-column: span 1;
+    justify-self: end;
   }
+}
+
+/* H3 subsection headings */
+footer .footer h3 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 24px 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2d2926;
+  color: var(--text-color);
 }

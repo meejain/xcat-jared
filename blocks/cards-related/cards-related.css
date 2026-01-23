@@ -272,8 +272,6 @@
 /* Related Categories Section */
 .section:has(.cards-related) + .section,
 main > div:last-of-type {
-  background-color: var(--light-color);
-  border-top: 1px solid var(--border-color);
   padding: var(--spacing-xl) var(--spacing-l);
   margin: var(--spacing-xxl) 0 0;
 }
@@ -290,7 +288,6 @@ main > div:last-of-type h2 {
 main > div:last-of-type p {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-s);
   align-items: center;
   font-size: var(--body-font-size-s);
   margin: 0;
