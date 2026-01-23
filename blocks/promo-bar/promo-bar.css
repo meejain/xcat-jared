@@ -1,0 +1,56 @@
+.promo-bar {
+  background-color: var(--light-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--spacing-s) var(--spacing-m);
+}
+
+.promo-bar > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.promo-bar p {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  color: var(--text-color);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-s);
+}
+
+.promo-bar p::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Shipping icon */
+.promo-bar > div > div:first-child p::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23283037' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='3' width='15' height='13'%3E%3C/rect%3E%3Cpolygon points='16 8 20 8 23 11 23 16 16 16 16 8'%3E%3C/polygon%3E%3Ccircle cx='5.5' cy='18.5' r='2.5'%3E%3C/circle%3E%3Ccircle cx='18.5' cy='18.5' r='2.5'%3E%3C/circle%3E%3C/svg%3E");
+}
+
+/* Returns icon */
+.promo-bar > div > div:nth-child(2) p::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23283037' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='1 4 1 10 7 10'%3E%3C/polyline%3E%3Cpath d='M3.51 15a9 9 0 1 0 2.13-9.36L1 10'%3E%3C/path%3E%3C/svg%3E");
+}
+
+@media (width >= 600px) {
+  .promo-bar > div {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--spacing-xl);
+  }
+
+  .promo-bar p {
+    font-size: var(--body-font-size-s);
+  }
+}

@@ -17,5 +17,49 @@ export default function decorate(block) {
     img.closest('picture').replaceWith(optimizedPic);
   });
   block.textContent = '';
-  block.append(ul);
+
+  // Create carousel container
+  const carouselContainer = document.createElement('div');
+  carouselContainer.className = 'cards-related-carousel';
+  carouselContainer.append(ul);
+
+  // Create navigation buttons
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'cards-related-nav cards-related-prev';
+  prevBtn.setAttribute('aria-label', 'Previous items');
+  prevBtn.innerHTML = '<span class="nav-arrow">‹</span>';
+
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'cards-related-nav cards-related-next';
+  nextBtn.setAttribute('aria-label', 'Next items');
+  nextBtn.innerHTML = '<span class="nav-arrow">›</span>';
+
+  // Add click handlers for navigation
+  const scrollAmount = 240; // Width of card + gap
+
+  prevBtn.addEventListener('click', () => {
+    ul.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    ul.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  });
+
+  // Update button visibility based on scroll position
+  const updateNavVisibility = () => {
+    const isAtStart = ul.scrollLeft <= 0;
+    const isAtEnd = ul.scrollLeft >= ul.scrollWidth - ul.clientWidth - 5;
+    prevBtn.style.opacity = isAtStart ? '0.3' : '1';
+    prevBtn.style.pointerEvents = isAtStart ? 'none' : 'auto';
+    nextBtn.style.opacity = isAtEnd ? '0.3' : '1';
+    nextBtn.style.pointerEvents = isAtEnd ? 'none' : 'auto';
+  };
+
+  ul.addEventListener('scroll', updateNavVisibility);
+  // Initial visibility check after render
+  setTimeout(updateNavVisibility, 100);
+
+  block.append(prevBtn);
+  block.append(carouselContainer);
+  block.append(nextBtn);
 }
