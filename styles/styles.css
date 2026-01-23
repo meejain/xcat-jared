@@ -177,19 +177,66 @@ a:hover {
 }
 
 /* Breadcrumbs */
-.breadcrumb {
+.breadcrumb,
+main > div > p:first-child:has(a[href*="jared.com"]) {
   font-size: var(--body-font-size-xs);
   color: var(--text-color-secondary);
   margin: var(--spacing-m) 0;
+  padding: 0;
 }
 
-.breadcrumb a {
+.breadcrumb a,
+main > div > p:first-child a[href*="jared.com"] {
   color: var(--text-color-secondary);
   text-decoration: none;
 }
 
-.breadcrumb a:hover {
+.breadcrumb a:hover,
+main > div > p:first-child a[href*="jared.com"]:hover {
   text-decoration: underline;
+}
+
+/* Promo/Info Bar - Shipping & Returns */
+main > div:first-of-type:has(p) {
+  background-color: var(--light-color);
+  padding: var(--spacing-m) var(--spacing-l);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-xl);
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-color);
+  margin: 0;
+  max-width: 100%;
+}
+
+main > div:first-of-type > p {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+  font-size: var(--body-font-size-xs);
+  margin: 0;
+  color: var(--text-color);
+}
+
+main > div:first-of-type > p::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Shipping icon */
+main > div:first-of-type > p:first-child::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23283037' viewBox='0 0 24 24'%3E%3Cpath d='M18 18.5a1.5 1.5 0 0 1-1.5-1.5a1.5 1.5 0 0 1 1.5-1.5a1.5 1.5 0 0 1 1.5 1.5a1.5 1.5 0 0 1-1.5 1.5m1.5-9l1.96 2.5L17 13.5V9.5m-11 9A1.5 1.5 0 0 1 4.5 17A1.5 1.5 0 0 1 6 15.5A1.5 1.5 0 0 1 7.5 17A1.5 1.5 0 0 1 6 18.5M20 8h-3V4H3c-1.11 0-2 .89-2 2v11h2a3 3 0 0 0 3 3a3 3 0 0 0 3-3h6a3 3 0 0 0 3 3a3 3 0 0 0 3-3h2v-5l-3-4Z'/%3E%3C/svg%3E");
+}
+
+/* Returns icon */
+main > div:first-of-type > p:nth-child(2)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23283037' viewBox='0 0 24 24'%3E%3Cpath d='M11 9h2V6h3l-4-5l-4 5h3m-1 11v-3H7l4 5l4-5h-3v3z'/%3E%3C/svg%3E");
 }
 
 /* buttons */
@@ -290,7 +337,7 @@ main > .section {
 }
 
 main > .section > div {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: auto;
   padding: 0 24px;
 }
@@ -302,6 +349,12 @@ main > .section:first-of-type {
 @media (width >= 900px) {
   main > .section > div {
     padding: 0 32px;
+  }
+}
+
+@media (width >= 1200px) {
+  main > .section > div {
+    padding: 0 48px;
   }
 }
 

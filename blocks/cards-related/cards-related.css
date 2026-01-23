@@ -1,10 +1,18 @@
 /* Cards Related - Jared Carousel Style */
-.cards-related {
+.cards-related-wrapper {
+  background-color: var(--background-color);
+  padding: var(--spacing-xl) 0;
   margin: var(--spacing-xl) 0;
+}
+
+.cards-related {
+  margin: 0;
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--spacing-s);
+  gap: var(--spacing-m);
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 /* Carousel container */
@@ -15,46 +23,72 @@
 }
 
 /* Navigation buttons */
+.cards-related button,
 .cards-related-nav {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--border-color);
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--border-color);
   border-radius: 50%;
   background: var(--background-color);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
   z-index: 2;
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--text-color);
+  padding: 0;
 }
 
+.cards-related button:hover,
 .cards-related-nav:hover {
   border-color: var(--text-color);
+  background: var(--text-color);
+  color: var(--background-color);
+  transform: scale(1.1);
+}
+
+.cards-related button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-color: var(--border-color);
   background: var(--light-color);
 }
 
-.cards-related-nav .nav-arrow {
-  font-size: 24px;
-  line-height: 1;
-  color: var(--text-color);
+.cards-related button:disabled:hover {
+  transform: none;
+  background: var(--light-color);
+  color: var(--text-color-secondary);
 }
 
-.cards-related-prev {
+.cards-related-prev,
+.cards-related button:first-child {
   order: -1;
 }
 
-.cards-related-next {
+.cards-related-next,
+.cards-related button:last-child {
   order: 1;
 }
 
 /* Section heading */
-.cards-related-wrapper h2 {
-  font-size: var(--heading-font-size-m);
-  font-weight: 500;
+.cards-related-wrapper h2,
+.section:has(.cards-related) h2 {
+  font-size: var(--heading-font-size-l);
+  font-weight: 600;
   margin-bottom: var(--spacing-l);
   color: var(--text-color);
+  text-align: center;
+}
+
+@media (width >= 900px) {
+  .cards-related-wrapper h2,
+  .section:has(.cards-related) h2 {
+    text-align: left;
+  }
 }
 
 /* Carousel list */
@@ -94,14 +128,18 @@
   flex: 0 0 180px;
   scroll-snap-align: start;
   background-color: var(--background-color);
-  border: none;
+  border: 1px solid transparent;
   text-align: center;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+  padding: var(--spacing-s);
 }
 
 .cards-related-carousel > ul > li:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: var(--border-color);
 }
 
 /* Product image container */
@@ -193,24 +231,43 @@
 }
 
 /* Related Categories Section */
-.section:has(.cards-related) + .section h2 {
-  font-size: var(--heading-font-size-m);
-  font-weight: 500;
-  margin-bottom: var(--spacing-m);
+.section:has(.cards-related) + .section,
+main > div:last-of-type {
+  background-color: var(--light-color);
+  border-top: 1px solid var(--border-color);
+  padding: var(--spacing-xl) var(--spacing-l);
+  margin: var(--spacing-xxl) 0 0;
 }
 
-.section:has(.cards-related) + .section p {
+.section:has(.cards-related) + .section h2,
+main > div:last-of-type h2 {
+  font-size: var(--heading-font-size-m);
+  font-weight: 600;
+  margin-bottom: var(--spacing-m);
+  color: var(--text-color);
+}
+
+.section:has(.cards-related) + .section p,
+main > div:last-of-type p {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-m);
+  gap: var(--spacing-s);
+  align-items: center;
   font-size: var(--body-font-size-s);
+  margin: 0;
 }
 
-.section:has(.cards-related) + .section p a {
-  color: var(--text-color);
+.section:has(.cards-related) + .section p a,
+main > div:last-of-type p a {
+  color: var(--link-color);
   text-decoration: underline;
+  padding: var(--spacing-xs) var(--spacing-s);
+  transition: color 0.2s ease;
 }
 
-.section:has(.cards-related) + .section p a:hover {
+.section:has(.cards-related) + .section p a:hover,
+main > div:last-of-type p a:hover {
   color: var(--link-hover-color);
+  background-color: var(--background-color);
+  border-radius: 4px;
 }

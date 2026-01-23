@@ -1,11 +1,20 @@
 /* Accordion Product - Jared PDP Style */
 .accordion-product {
   margin: var(--spacing-xl) 0;
+  background-color: var(--background-color);
 }
+
+.accordion-product-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Show accordion below product section, full width */
 
 .accordion-product details {
   border: none;
   border-top: 1px solid var(--border-color);
+  background-color: var(--background-color);
 }
 
 .accordion-product details:last-child {
@@ -113,38 +122,55 @@
   margin-top: 0;
 }
 
-/* Desktop styles */
+/* Desktop styles - Horizontal Tabs */
 @media (width >= 900px) {
   .accordion-product {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0;
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
+    flex-direction: column;
+    border-top: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
   }
 
-  .accordion-product details {
-    flex: 1;
-    border: none;
-    border-right: 1px solid var(--border-color);
-  }
-
-  .accordion-product details:last-child {
-    border-right: none;
-    border-bottom: none;
-  }
-
-  .accordion-product details summary {
-    text-align: center;
-    padding: var(--spacing-m) var(--spacing-l);
-    padding-right: var(--spacing-l);
-  }
-
-  .accordion-product details summary::after {
+  /* Tab headers container */
+  .accordion-product::before {
+    content: '';
     display: none;
   }
 
+  .accordion-product details {
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .accordion-product details:last-child {
+    border-bottom: none;
+  }
+
+  .accordion-product details[open] {
+    background-color: var(--light-color);
+  }
+
+  .accordion-product details summary {
+    text-align: left;
+    padding: var(--spacing-l) var(--spacing-xl);
+    font-size: var(--body-font-size-m);
+    font-weight: 600;
+    background-color: var(--background-color);
+    transition: background-color 0.2s ease;
+  }
+
+  .accordion-product details[open] summary {
+    background-color: var(--light-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .accordion-product details summary::after {
+    display: block;
+    right: var(--spacing-xl);
+  }
+
   .accordion-product details .accordion-product-item-body {
-    padding: var(--spacing-l);
+    padding: var(--spacing-xl);
+    max-width: 900px;
   }
 }
