@@ -1,24 +1,22 @@
 /* Accordion Product - Jared PDP Style */
 .accordion-product {
   margin: var(--spacing-xl) 0;
-  background-color: var(--background-color);
+  background-color: #fff;
+  border-top: 1px solid #d8d8d8;
 }
 
 .accordion-product-wrapper {
   max-width: 1400px;
   margin: 0 auto;
+  padding: 0 var(--spacing-m);
 }
 
 /* Show accordion below product section, full width */
 
 .accordion-product details {
   border: none;
-  border-top: 1px solid var(--border-color);
-  background-color: var(--background-color);
-}
-
-.accordion-product details:last-child {
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid #d8d8d8;
+  background-color: #fff;
 }
 
 /* stylelint-disable-next-line no-descending-specificity */
@@ -28,30 +26,32 @@
 
 .accordion-product details summary {
   position: relative;
-  padding: var(--spacing-m) 0;
+  padding: 20px 0;
   padding-right: 40px;
   cursor: pointer;
   list-style: none;
-  font-size: var(--body-font-size-m);
-  font-weight: 500;
-  color: var(--text-color);
-  transition: background-color 0.2s;
+  font-size: 14px;
+  font-weight: 700;
+  color: #323232;
+  transition: color 0.2s;
+  font-family: "Outfit Bold", "Outfit", "sans-serif";
 }
 
 .accordion-product details summary h4 {
   margin: 0;
-  font-size: var(--body-font-size-m);
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: "Outfit Bold", "Outfit", "sans-serif";
 }
 
 .accordion-product details[open] summary {
-  background-color: transparent;
+  background-color: #fff;
 }
 
 .accordion-product details summary:focus,
 .accordion-product details summary:hover {
-  background-color: transparent;
-  color: var(--link-hover-color);
+  background-color: #fff;
+  color: #2d2926;
 }
 
 .accordion-product details summary::-webkit-details-marker {
@@ -67,7 +67,7 @@
   transform: translateY(-50%) rotate(45deg);
   width: 8px;
   height: 8px;
-  border: 2px solid var(--text-color);
+  border: 2px solid #2d2926;
   border-width: 0 2px 2px 0;
   transition: transform 0.2s ease;
 }
@@ -78,19 +78,20 @@
 
 /* Accordion content */
 .accordion-product details .accordion-product-item-body {
-  padding: 0 0 var(--spacing-l);
+  padding: 0 0 24px;
 }
 
 .accordion-product details[open] .accordion-product-item-body {
   border-top: none;
-  background-color: var(--background-color);
+  background-color: #fff;
 }
 
 .accordion-product details p {
-  margin: 0 0 var(--spacing-m);
-  font-size: var(--body-font-size-s);
-  line-height: 1.6;
-  color: var(--text-color);
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #323232;
+  font-family: "Outfit", "sans-serif";
 }
 
 .accordion-product details p:last-child {
@@ -99,36 +100,39 @@
 
 /* Feature list styling */
 .accordion-product details ul {
-  margin: 0 0 var(--spacing-m);
-  padding-left: var(--spacing-l);
+  margin: 0 0 16px;
+  padding-left: 20px;
 }
 
 .accordion-product details li {
-  font-size: var(--body-font-size-s);
-  line-height: 1.8;
-  color: var(--text-color);
+  font-size: 14px;
+  line-height: 1.7;
+  color: #323232;
+  margin-bottom: 8px;
+  font-family: "Outfit", "sans-serif";
 }
 
-/* Strong labels in details */
+/* Strong labels/subheadings in details (Content & Care, Warranty, etc.) */
 .accordion-product details strong {
-  font-weight: 500;
-  color: var(--text-color);
+  font-weight: 700;
+  color: #323232;
   display: block;
-  margin-top: var(--spacing-m);
-  margin-bottom: var(--spacing-xs);
+  margin-top: 24px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-family: "Outfit Bold", "Outfit", "sans-serif";
 }
 
 .accordion-product details strong:first-child {
   margin-top: 0;
 }
 
-/* Desktop styles - Horizontal Tabs */
+/* Desktop styles */
 @media (width >= 900px) {
   .accordion-product {
     display: flex;
     flex-direction: column;
-    border-top: 2px solid var(--border-color);
-    border-bottom: 2px solid var(--border-color);
+    border-top: 1px solid #d8d8d8;
   }
 
   /* Tab headers container */
@@ -139,7 +143,7 @@
 
   .accordion-product details {
     border: none;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid #d8d8d8;
   }
 
   .accordion-product details:last-child {
@@ -147,30 +151,32 @@
   }
 
   .accordion-product details[open] {
-    background-color: var(--light-color);
+    background-color: #fff;
   }
 
   .accordion-product details summary {
     text-align: left;
-    padding: var(--spacing-l) var(--spacing-xl);
-    font-size: var(--body-font-size-m);
-    font-weight: 600;
-    background-color: var(--background-color);
-    transition: background-color 0.2s ease;
+    padding: 20px 0;
+    padding-right: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    background-color: #fff;
+    transition: color 0.2s ease;
+    font-family: "Outfit Bold", "Outfit", "sans-serif";
   }
 
   .accordion-product details[open] summary {
-    background-color: var(--light-color);
-    border-bottom: 1px solid var(--border-color);
+    background-color: #fff;
+    border-bottom: none;
   }
 
   .accordion-product details summary::after {
     display: block;
-    right: var(--spacing-xl);
+    right: 0;
   }
 
   .accordion-product details .accordion-product-item-body {
-    padding: var(--spacing-xl);
-    max-width: 900px;
+    padding: 0 0 24px;
+    max-width: 100%;
   }
 }

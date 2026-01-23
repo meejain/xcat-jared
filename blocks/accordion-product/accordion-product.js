@@ -4,7 +4,7 @@
  */
 
 export default function decorate(block) {
-  [...block.children].forEach((row) => {
+  [...block.children].forEach((row, index) => {
     // decorate accordion item label
     const label = row.children[0];
     const summary = document.createElement('summary');
@@ -16,6 +16,10 @@ export default function decorate(block) {
     // decorate accordion item
     const details = document.createElement('details');
     details.className = 'accordion-product-item';
+    // Open the first accordion item (Overview) by default
+    if (index === 0) {
+      details.setAttribute('open', '');
+    }
     details.append(summary, body);
     row.replaceWith(details);
   });
