@@ -82,7 +82,8 @@
 
 body {
   display: none;
-  margin: 0;
+  margin: auto;
+  max-width: 1400px;
   background-color: var(--background-color);
   color: var(--text-color);
   font-family: var(--body-font-family);
@@ -199,7 +200,7 @@ main > div > p:first-child a[href*="jared.com"]:hover {
 /* Promo/Info Bar - Shipping & Returns */
 main > div:first-of-type:has(p) {
   background-color: white;
-  padding: var(--spacing-m) var(--spacing-l);
+  /* padding: var(--spacing-m) var(--spacing-l); */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -314,10 +315,6 @@ button.text-link:hover {
   background: none;
 }
 
-main {
-  margin-top: var(--nav-height);
-}
-
 main img {
   max-width: 100%;
   width: auto;
@@ -358,8 +355,8 @@ main > .section:first-of-type {
 
 @media (width >= 1200px) {
   main > .section > div {
-    padding: 0 48px;
     max-width: 1400px;
+    padding: 0;
   }
 }
 

@@ -7,7 +7,6 @@ header .nav-wrapper {
   z-index: 100;
   position: fixed;
   top: 0;
-  border-bottom: 1px solid var(--border-color);
 }
 
 header nav {
@@ -287,8 +286,6 @@ header .nav-brand a:not(:has(img)) {
    ============================================ */
 header nav .nav-sections {
   background-color: #f8f8f7;
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
   order: 3;
   display: none;
   visibility: hidden;
@@ -387,7 +384,7 @@ header nav .nav-sections > .default-content-wrapper > ul > li > ul > li > ul > l
     flex: 0 0 auto;
     position: relative;
     padding: 10px 20px 8px 20px;
-    border-bottom: 2px solid transparent;
+    /* border-bottom: 2px solid transparent; */
     transition: border-color 0.2s ease;
   }
 
@@ -523,7 +520,7 @@ header nav .nav-sections > .default-content-wrapper > ul > li > ul > li > ul > l
    ROW 0: PROMO BANNER CAROUSEL
    ============================================ */
 header nav .nav-promo {
-  background-color: #006055;
+  background-color: #083a39;
   color: #fff;
   order: 0;
   position: relative;
@@ -672,7 +669,6 @@ header nav .nav-utility {
   background-color: var(--background-color);
   color: var(--text-color);
   order: 1;
-  border-bottom: 1px solid var(--border-color);
 }
 
 /* Hide the "Navigation" h1 heading in utility bar */
